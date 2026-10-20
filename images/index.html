@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>塔羅牌占卜</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#F3BDB7',
+            secondary: '#FAD7C3',
+            dark: '#1A1A1A',
+            light: '#FFFFFF'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #FAD7C3; color: #1A1A1A; font-family: sans-serif; }
+    .card-back { background-color: #F3BDB7; border: 2px solid #FFFFFF; border-radius: 10px; width: 120px; height: 200px; cursor: pointer; transition: transform 0.2s; }
+    .card-back:hover { transform: translateY(-10px); }
+    .reversed { transform: rotate(180deg); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center p-6 relative">
+  
+  <!-- 新增的左上角工作室 Logo 區塊 -->
+  <div class="absolute top-4 left-4 md:top-6 md:left-6">
+    <!-- 如果您的 Logo 是 jpg，請將 src 改為 ./images/logo.jpg -->
+    <img src="./images/logo.png" alt="工作室 Logo" class="w-14 h-14 md:w-20 md:h-20 object-cover rounded-full shadow-md border-2 border-white">
+  </div>
+
+  <!-- 標題部分增加了 mt-12 避免在手機版被 Logo 擋住 -->
+  <h1 class="text-3xl font-bold mb-8 text-dark mt-12 md:mt-2">塔羅牌占卜</h1>
+  
+  <!-- 步驟 1: 選擇類別 -->
+  <div id="step1" class="w-full max-w-md text-center">
+    <h2 class="text-xl mb-4">請選擇您想占卜的項目：</h2>
+    <div class="grid grid-cols-2 gap-4">
+      <button onclick="selectCategory('工作')" class="bg-primary text-dark py-3 rounded-lg shadow font-bold hover:opacity-80">工作</button>
+      <button onclick="selectCategory('健康')" class="bg-primary text-dark py-3 rounded-lg shadow font-bold hover:opacity-80">健康</button>
+      <button onclick="selectCategory('人際關係')" class="bg-primary text-dark py-3 rounded-lg shadow font-bold hover:opacity-80">人際關係</button>
+      <button onclick="selectCategory('財運')" class="bg-primary text-dark py-3 rounded-lg shadow font-bold hover:opacity-80">財運</button>
+      <button onclick="selectCategory('整體運勢')" class="bg-primary text-dark py-3 rounded-lg shadow font-bold hover:opacity-80 col-span-2">整體運勢</button>
+    </div>
+  </div>
+
+  <!-- 步驟 2: 選擇三張牌 -->
+  <div id="step2" class="hidden w-full max-w-md text-center">
+    <h2 class="text-xl mb-4">請憑直覺點選 1 張牌 (<span id="selected-category" class="font-bold"></span>)</h2>
+    <div class="flex justify-center gap-4 mt-8">
+      <div class="card-back flex items-center justify-center text-light font-bold" onclick="drawCard()">牌 1</div>
+      <div class="card-back flex items-center justify-center text-light font-bold" onclick="drawCard()">牌 2</div>
+      <div class="card-back flex items-center justify-center text-light font-bold" onclick="drawCard()">牌 3</div>
+    </div>
+  </div>
+
+  <!-- 步驟 3: 顯示結果 -->
+  <div id="step3" class="hidden w-full max-w-md text-center flex flex-col items-center">
+    <h2 class="text-2xl font-bold mb-4" id="result-title"></h2>
+    <div class="bg-light p-4 rounded-xl shadow-lg inline-block mb-6">
+      <!-- 圖片副檔名請依照您實際的檔案修改，例如 .png 或 .jpg -->
+      <img id="result-img" src="" alt="Tarot Card" class="w-48 h-auto mx-auto rounded">
+    </div>
+    <p id="result-text" class="text-lg bg-light p-4 rounded-lg shadow w-full text-left leading-relaxed"></p>
+    <button onclick="location.reload()" class="mt-8 bg-dark text-light px-6 py-2 rounded-lg hover:bg-opacity-80">重新占卜</button>
+  </div>
+
+  <script>
+    let currentCategory = '';
+    const cardNames = ["愚者", "魔術師", "女祭司", "皇后", "皇帝", "教皇", "戀人", "戰車", "力量", "隱者", "命運之輪", "正義", "倒吊人", "死神", "節制", "惡魔", "高塔", "星星", "月亮", "太陽", "審判", "世界"];
+
+    function selectCategory(category) {
+      currentCategory = category;
+      document.getElementById('step1').classList.add('hidden');
+      document.getElementById('step2').classList.remove('hidden');
+      document.getElementById('selected-category').innerText = category;
+    }
+
+    function drawCard() {
+      // 隨機抽取 0-21
+      const cardId = Math.floor(Math.random() * 22);
+      // 隨機正逆位 (0為正, 1為逆)
+      const isReversed = Math.random() > 0.5;
+      
+      document.getElementById('step2').classList.add('hidden');
+      document.getElementById('step3').classList.remove('hidden');
+      
+      const imgElement = document.getElementById('result-img');
+      // ★ 如果您的圖片是 PNG，請把底下的 .jpg 改成 .png ★
+      imgElement.src = `./images/${cardId}.jpg`; 
+      
+      let positionText = "正位";
+      if (isReversed) {
+        imgElement.classList.add('reversed');
+        positionText = "逆位";
+      }
+
+      document.getElementById('result-title').innerText = `${cardNames[cardId]} - ${positionText}`;
+      document.getElementById('result-text').innerText = `關於您的【${currentCategory}】：\n這張牌代表著特定能量的流動。正位通常顯示牌面本質的順利發展與正面特質，逆位則暗示能量受阻、需要反思或從不同角度面對挑戰。請相信您的直覺與這張牌帶給您的第一感受。`;
+    }
+  </script>
+</body>
+</html>
