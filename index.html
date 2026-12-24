@@ -327,3 +327,633 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .meta-pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--peach-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    .result-title {
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: var(--ink);
+    }
+
+    .tarot-frame {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(155deg, var(--pink-soft) 0%, var(--peach-soft) 100%);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
+      min-width: 196px;
+      min-height: 290px;
+    }
+
+    .tarot-frame img {
+      width: 192px;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .reversed {
+      transform: rotate(180deg);
+    }
+
+    .img-fallback {
+      width: 192px;
+      height: 296px;
+      border-radius: 10px;
+      background: var(--white);
+      border: 1.5px dashed var(--pink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      color: var(--accent);
+      font-size: 0.84rem;
+      gap: 6px;
+    }
+
+    .img-fallback strong {
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+
+    .reading-box {
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      font-size: 0.94rem;
+      color: var(--ink);
+      white-space: pre-line;
+    }
+
+    .scent-box {
+      text-align: left;
+      background: linear-gradient(155deg, var(--pink-soft) 0%, var(--peach-soft) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+
+    .scent-box-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    .scent-notes {
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .scent-tip {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .result-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .copy-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--white);
+      color: var(--ink);
+      border: 1.5px solid var(--pink);
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--pink);
+      transform: translateY(-1px);
+    }
+
+    .copy-btn.copied {
+      background: var(--ink);
+      color: var(--white);
+      border-color: var(--ink);
+    }
+
+    .btn-primary {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: var(--radius-pill);
+      background: var(--ink);
+      color: var(--white);
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* 對應課程推薦卡 */
+    .course-promo {
+      background: linear-gradient(145deg, var(--white) 0%, var(--peach-soft) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .promo-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 3px 11px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
+    }
+
+    .course-promo h2 {
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .course-promo p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .promo-meta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+    }
+
+    .promo-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .promo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--pink);
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: center;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .promo-link.secondary {
+      background: var(--white);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    .promo-link:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    /* 頁尾聲明與 LINE 聯繫區 */
+    footer {
+      margin-top: auto;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 26px 20px 32px;
+    }
+
+    .footer-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .disclaimer-main {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .line-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      background: var(--ink);
+      color: var(--white);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .line-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .legal-note {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.65;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 22px 16px;
+      }
+
+      .nav-inner {
+        padding: 10px 16px;
+      }
+
+      .brand-title {
+        font-size: 0.9rem;
+      }
+
+      .tarot-deck {
+        gap: 10px;
+      }
+
+      .card-label {
+        font-size: 0.82rem;
+        padding: 2px 9px;
+      }
+
+      .promo-links {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部導覽列：Logo + 統一標題 + 返回官網按鈕 -->
+  <header>
+    <div class="nav-inner">
+      <div class="brand">
+        <img
+          src="https://carspctsai-crypto.github.io/candle-castle/images/logo.jpg"
+          alt="Candle Castle 燭堡手作香氛工作室 Logo"
+          class="brand-logo"
+          onerror="this.style.display='none'"
+        />
+        <div class="brand-text">
+          <div class="brand-title">Candle Castle 燭堡 - 塔羅占卜</div>
+          <div class="brand-sub">燭堡手作香氛工作室｜可搭配香氛使用・免費補充工具</div>
+        </div>
+      </div>
+
+      <a
+        href="https://carspctsai-crypto.github.io/candle-castle/"
+        class="back-home-btn"
+        aria-label="回到 Candle Castle 官網"
+      >
+        ← 回到 Candle Castle 官網
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 主占卜卡片 -->
+    <section class="card" aria-label="塔羅香氛直覺占卜">
+      <span class="app-badge">直覺抽牌・香氛靈感</span>
+      <h1 class="app-heading">塔羅牌占卜</h1>
+      <p class="app-subtitle">
+        深呼吸靜下心，選出想詢問的主題並憑直覺抽牌，探索此刻的能量訊息與適合搭配的療癒香氣。
+      </p>
+
+      <!-- 步驟 1：選擇類別 -->
+      <div id="step1" class="step-panel">
+        <h2 class="step-title">請選擇您想占卜的項目</h2>
+        <div class="category-grid">
+          <button type="button" class="cat-btn" data-category="工作">工作</button>
+          <button type="button" class="cat-btn" data-category="健康">健康</button>
+          <button type="button" class="cat-btn" data-category="人際關係">人際關係</button>
+          <button type="button" class="cat-btn" data-category="財運">財運</button>
+          <button type="button" class="cat-btn full-width" data-category="整體運勢">整體運勢</button>
+        </div>
+      </div>
+
+      <!-- 步驟 2：選擇三張牌 -->
+      <div id="step2" class="step-panel hidden">
+        <h2 class="step-title">
+          請憑直覺點選 1 張牌
+          <span id="selected-category" class="category-highlight"></span>
+        </h2>
+        <p class="draw-hint">心中默念您的問題，點選最有感覺的那一張牌卡</p>
+
+        <div class="tarot-deck">
+          <button type="button" class="card-back" data-slot="1" aria-label="抽取第 1 張牌">
+            <span class="card-star">✦</span>
+            <span class="card-label">牌 1</span>
+          </button>
+          <button type="button" class="card-back" data-slot="2" aria-label="抽取第 2 張牌">
+            <span class="card-star">✦</span>
+            <span class="card-label">牌 2</span>
+          </button>
+          <button type="button" class="card-back" data-slot="3" aria-label="抽取第 3 張牌">
+            <span class="card-star">✦</span>
+            <span class="card-label">牌 3</span>
+          </button>
+        </div>
+
+        <button type="button" class="text-back-btn" id="backToStep1Btn">← 重新選擇占卜項目</button>
+      </div>
+
+      <!-- 步驟 3：顯示結果 -->
+      <div id="step3" class="step-panel hidden" aria-live="polite">
+        <div class="result-meta-bar">
+          <span class="meta-pill" id="result-category-pill"></span>
+          <span class="meta-pill" id="result-position-pill"></span>
+        </div>
+
+        <h2 class="result-title" id="result-title"></h2>
+
+        <div class="tarot-frame" id="tarotFrame">
+          <!-- ★ 如果您的圖片是 PNG，請把下方 JS 中的 .jpg 改成 .png ★ -->
+          <img id="result-img" src="" alt="塔羅牌牌面" />
+        </div>
+
+        <div id="result-text" class="reading-box"></div>
+
+        <div class="scent-box">
+          <div class="scent-box-title">✦ 對應香氛搭配靈感</div>
+          <div class="scent-notes" id="scent-notes"></div>
+          <div class="scent-tip" id="scent-tip"></div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="copy-btn" id="copyBtn">一鍵複製占卜與香氛結果</button>
+          <button type="button" class="btn-primary" id="resetBtn">重新占卜</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 對應課程推薦卡 -->
+    <section class="course-promo" aria-label="延伸課程推薦">
+      <span class="promo-tag">延伸香氛課程推薦</span>
+      <h2>KCCA MBTI 16 人格調香課程</h2>
+      <p>
+        結合性格特質探索與香氣品香實作，調配出最契合自己當下狀態的專屬香水（完成 30ml × 1、10ml × 3、2.5ml × 4），亦歡迎企業與學校邀約團體調香體驗！
+      </p>
+      <div class="promo-meta">1 日證書｜NT$ 11,800｜銀角零卡 3・6 期 0 利率</div>
+      <div class="promo-links">
+        <a
+          href="https://carspctsai-crypto.github.io/candle-castle/#certifications"
+          class="promo-link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          查看 MBTI 調香證書 →
+        </a>
+        <a
+          href="https://carspctsai-crypto.github.io/candle-castle/#group-courses"
+          class="promo-link secondary"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          團體調香體驗方案
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 頁尾免費聲明、LINE 按鈕與安全著作權小字 -->
+  <footer>
+    <div class="footer-inner">
+      <p class="disclaimer-main">
+        此補充由燭堡-小雨老師提供，僅提供免費使用；製作上或使用上有問題皆歡迎燭寶告知
+      </p>
+
+      <a
+        href="https://line.me/R/ti/p/@sbu7379w"
+        class="line-btn"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        LINE 聯繫小雨老師（@sbu7379w）
+      </a>
+
+      <div class="legal-note">
+        ※ 本工具占卜訊息與香氛靈感僅供日常心靈療癒與手作調香參考，非醫療或專業諮詢依據；禁止商業轉載或二次販售。<br />
+        © 2026 Candle Castle 燭堡手作香氛工作室｜高雄楠梓預約制工作室
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 22 張大阿爾克那牌名與搭配香氛靈感（對應 ./images/0.jpg ～ 21.jpg）
+    const tarotCards = [
+      { name: "愚者", notes: "佛手柑・甜橙・青蘋果", tip: "明亮輕快的果香調，陪伴你放下顧慮、勇敢展開全新冒險。" },
+      { name: "魔術師", notes: "迷迭香・胡椒薄荷・檸檬", tip: "清新提神的草本柑橘調，幫助思緒聚焦、點燃行動與創造力。" },
+      { name: "女祭司", notes: "真正薰衣草・乳香・白茶", tip: "靜謐柔和的花草與樹脂香，協助沉澱思緒、聽見內在直覺。" },
+      { name: "皇后", notes: "玫瑰・天竺葵・水蜜桃", tip: "溫柔豐盛的花果香調，滋養自我價值感與日常愉悅儀式感。" },
+      { name: "皇帝", notes: "雪松・絲柏・黑胡椒", tip: "沉穩俐落的木質辛香調，帶來穩定秩序、界線感與決斷力。" },
+      { name: "教皇", notes: "檀香・乳香・沒藥", tip: "安定踏實的傳統木質樹脂香，適合靜心學習與建立內在信念。" },
+      { name: "戀人", notes: "伊蘭・橙花・大馬士革玫瑰", tip: "細膩迷人的白花與甜花調，為關係與自我選擇注入和諧溫度。" },
+      { name: "戰車", notes: "葡萄柚・生薑・杜松果", tip: "充滿動力的清新暖辛香，支持你克服遲疑、穩步朝目標推進。" },
+      { name: "力量", notes: "甜橘・洋甘菊・琥珀", tip: "溫暖安撫的柔甜香氣，提醒你以溫柔而堅定的力量面對考驗。" },
+      { name: "隱者", notes: "大西洋雪松・鼠尾草・岩蘭草", tip: "深沉內斂的森林泥土氣息，適合獨處沉思、整理內心答案。" },
+      { name: "命運之輪", notes: "萊姆・小荳蔻・無花果", tip: "富有層次轉折的清新果辛調，幫助你以彈性心態迎接好轉機。" },
+      { name: "正義", notes: "白茶・尤加利・絲柏", tip: "澄澈平衡的潔淨草木調，協助客觀思考並做出公平清明的判斷。" },
+      { name: "倒吊人", notes: "真正薰衣草・快樂鼠尾草・藍膠尤加利", tip: "舒緩鬆綁的草本氣息，陪你暫時慢下來、換個視角看見新可能。" },
+      { name: "死神", notes: "廣藿香・沒藥・杜松", tip: "具有淨化與蛻變感的大地木香，適合告別舊習慣、迎向新階段。" },
+      { name: "節制", notes: "羅馬洋甘菊・佛手柑・白麝香", tip: "柔和平衡的茶花柑橘調，協助調和情緒起伏、找回身心節奏。" },
+      { name: "惡魔", notes: "肉桂・廣藿香・黑香草", tip: "深邃濃郁的暖甜木質調，提醒覺察內在渴望並適度鬆開執著。" },
+      { name: "高塔", notes: "薄荷・茶樹・冷杉", tip: "爽朗通透的淨化森林香，在突發變動後協助重整思緒與空間氣場。" },
+      { name: "星星", notes: "橙花・茉莉・真正薰衣草", tip: "清透療癒的微甜花香，為疲憊的心靈注入希望、信任與柔光。" },
+      { name: "月亮", notes: "茉莉・檀香・洋甘菊", tip: "溫潤包覆的夜間療癒香調，安撫不安思緒、陪伴走過迷霧期。" },
+      { name: "太陽", notes: "甜橙・葡萄柚・桂花", tip: "充滿朝氣的陽光果花香，放大喜悅、自信與正向豐盛能量。" },
+      { name: "審判", notes: "乳香・檸檬・月桂葉", tip: "清明喚醒的樹脂草本香，協助整合過往經驗、迎接自我覺醒。" },
+      { name: "世界", notes: "雪松・玫瑰・佛手柑", tip: "前中後調圓滿和諧的平衡香氛，慶祝階段完成並開啟更高格局。" }
+    ];
+
+    const step1 = document.getElementById("step1");
+    const step2 = document.getElementById("step2");
+    const step3 = document.getElementById("step3");
+    const selectedCategoryEl = document.getElementById("selected-category");
+    const resultCategoryPill = document.getElementById("result-category-pill");
+    const resultPositionPill = document.getElementById("result-position-pill");
+    const resultTitle = document.getElementById("result-title");
+    const tarotFrame = document.getElementById("tarotFrame");
+    const resultText = document.getElementById("result-text");
+    const scentNotesEl = document.getElementById("scent-notes");
+    const scentTipEl = document.getElementById("scent-tip");
+    const copyBtn = document.getElementById("copyBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const backToStep1Btn = document.getElementById("backToStep1Btn");
+
+    let currentCategory = "";
+    let latestCopyText = "";
+
+    // 步驟 1：綁定類別按鈕
+    document.querySelectorAll(".cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentCategory = btn.dataset.category;
+        selectedCategoryEl.textContent = currentCategory;
+        step1.classList.add("hidden");
+        step2.classList.remove("hidden");
+      });
+    });
+
+    // 返回步驟 1
+    backToStep1Btn.addEventListener("click", () => {
+      step2.classList.add("hidden");
+      step1.classList.remove("hidden");
+    });
+
+    // 步驟 2：綁定抽牌
+    document.querySelectorAll(".card-back").forEach((cardBtn) => {
+      cardBtn.addEventListener("click", () => drawCard());
+    });
+
+    function drawCard() {
+      // 隨機抽取 0-21
+      const cardId = Math.floor(Math.random() * 22);
+      // 隨機正逆位
+      const isReversed = Math.random() > 0.5;
+      const cardData = tarotCards[cardId];
+      const positionText = isReversed ? "逆位" : "正位";
+
+      step2.classList.add("hidden");
+      step3.classList.remove("hidden");
+
+      // 重建圖片容器，避免上一張破圖或逆位狀態殘留
+      // ★ 如果您的圖片是 PNG，請把底下的 .jpg 改成 .png ★
+      const imgPath = `./images/${cardId}.jpg`;
+      tarotFrame.innerHTML = `<img id="result-img" src="${imgPath}" alt="${cardData.name}（${positionText}）" />`;
+      const imgElement = document.getElementById("result-img");
+
+      if (isReversed) {
+        imgElement.classList.add("reversed");
+      }
+
+      imgElement.addEventListener("error", () => {
+        tarotFrame.innerHTML = `
+          <div class="img-fallback">
+            <span>NO. ${cardId}</span>
+            <strong>${cardData.name}</strong>
+            <span>（${positionText}）</span>
+            <span style="font-size:0.74rem; color:#8E5B53; margin-top:6px;">請確認牌圖路徑：${imgPath}</span>
+          </div>
+        `;
+      }, { once: true });
+
+      resultCategoryPill.textContent = `占卜項目：${currentCategory}`;
+      resultPositionPill.textContent = positionText;
+      resultTitle.textContent = `${cardData.name} － ${positionText}`;
+
+      const readingMessage =
+`關於您的【${currentCategory}】：
+這張「${cardData.name}（${positionText}）」代表著特定能量的流動。正位通常顯示牌面本質的順利發展與正面特質，逆位則暗示能量受阻、需要反思或從不同角度面對挑戰。
+
+請相信您的直覺與這張牌帶給您的第一感受，也可以搭配下方建議香調點燃蠟燭或調香，陪伴自己靜心整理思緒。`;
+
+      resultText.textContent = readingMessage;
+      scentNotesEl.textContent = cardData.notes;
+      scentTipEl.textContent = cardData.tip;
+
+      latestCopyText =
+`【Candle Castle 燭堡 - 塔羅香氛占卜結果】
+・占卜項目：${currentCategory}
+・抽中牌卡：${cardData.name}（${positionText}）
+・搭配香氛靈感：${cardData.notes}
+・香氛小語：${cardData.tip}
+（來源：Candle Castle 燭堡手作香氛工作室 https://carspctsai-crypto.github.io/candle-castle/）`;
+
+      resetCopyButton();
+    }
+
+    function resetCopyButton() {
+      copyBtn.classList.remove("copied");
+      copyBtn.textContent = "一鍵複製占卜與香氛結果";
+    }
+
+    copyBtn.addEventListener("click", async () => {
+      if (!latestCopyText) return;
+      try {
+        await navigator.clipboard.writeText(latestCopyText);
+      } catch {
+        const tempArea = document.createElement("textarea");
+        tempArea.value = latestCopyText;
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempArea);
+      }
+      copyBtn.classList.add("copied");
+      copyBtn.textContent = "✓ 已複製！可直接貼到筆記或 LINE";
+      setTimeout(resetCopyButton, 2200);
+    });
+
+    resetBtn.addEventListener("click", () => {
+      currentCategory = "";
+      latestCopyText = "";
+      step3.classList.add("hidden");
+      step1.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
