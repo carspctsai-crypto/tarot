@@ -112,7 +112,7 @@
         燭堡手作香氛
       </span>
       <span class="mt-2 inline-block px-3.5 py-1 rounded-full bg-brandApricot/45 border border-brandPink/60 text-[11px] tracking-[0.16em] text-brandBlack/80">
-        Valentine's Day Limited · 情人節塔羅祝福
+        2027 Valentine's Edition
       </span>
     </div>
   </header>
@@ -270,7 +270,7 @@
 
         <!-- 品牌截圖浮水印 -->
         <p class="font-serif text-[10.5px] tracking-[0.16em] text-brandBlack/45">
-          CANDLE CASTLE 燭堡手作香氛 · 2027 Valentine's Edition
+          CANDLE CASTLE · 2027 Valentine's Edition
         </p>
       </article>
 
@@ -284,7 +284,7 @@
         type="button"
         class="py-2.5 px-7 rounded-full border border-brandBlack/80 text-brandBlack text-xs tracking-[0.16em] hover:bg-brandBlack hover:text-brandWhite active:scale-[0.98] transition-all duration-200 cursor-pointer"
       >
-        重新抽取一張祝福
+        再抽一張祝福
       </button>
     </section>
   </main>
@@ -333,16 +333,16 @@
        ========================================================================= */
     const IMAGE_BASE_PATH = 'images/';
     const IMAGE_EXT = '.jpg';
-    const OFFICIAL_SITE_URL = 'https://carspctsai-crypto.github.io/candle-castle/';
+    const WEBSITE_URL = 'https://carspctsai-crypto.github.io/candle-castle/';
     const IG_URL = 'https://www.instagram.com/cc.candle.tw/';
     const LINE_URL = 'https://line.me/R/ti/p/@sbu7379w';
 
     /* =========================================================================
-       22 張大阿爾克那｜情人節限定祝福與專屬用香儀式資料
+       22 張大阿爾克那｜情人節限定祝福與專屬用香儀式資料（id 不補零，對應 0.jpg ~ 21.jpg）
        ========================================================================= */
     const TAROT_CARDS = [
       {
-        id: '00',
+        id: 0,
         num: 0,
         roman: '0',
         zh: '愚者',
@@ -351,7 +351,7 @@
         ritual: '隨手挑 2 顆喜歡的寶石放進融蠟燈，今晚一起聊聊一個還沒實現的小旅行計畫。',
       },
       {
-        id: '01',
+        id: 1,
         num: 1,
         roman: 'I',
         zh: '魔術師',
@@ -360,7 +360,7 @@
         ritual: '親手將所有寶石倒入玻璃杯、放上粉紅玫瑰，把這份親手完成的風景擺在書桌最顯眼的位置。',
       },
       {
-        id: '02',
+        id: 2,
         num: 2,
         roman: 'II',
         zh: '女祭司',
@@ -369,7 +369,7 @@
         ritual: '睡前將玻璃杯放在床頭常溫擴香，在靜謐的香氣裡，好好擁抱彼此或給自己一段獨處時光。',
       },
       {
-        id: '03',
+        id: 3,
         num: 3,
         roman: 'III',
         zh: '皇后',
@@ -378,7 +378,7 @@
         ritual: '將粉紅玫瑰取出放在耐熱盤上點燃，倒一杯喜歡的飲品，享受被花香與燭光包圍的儀式感。',
       },
       {
-        id: '04',
+        id: 4,
         num: 4,
         roman: 'IV',
         zh: '皇帝',
@@ -387,7 +387,7 @@
         ritual: '挑選 3 顆寶石放上融蠟燈，讓溫潤穩定的香氣充滿客廳，一起看部老電影。',
       },
       {
-        id: '05',
+        id: 5,
         num: 5,
         roman: 'V',
         zh: '教皇',
@@ -396,7 +396,7 @@
         ritual: '將玻璃杯擺在玄關或餐桌，讓每天回家推開門的第一秒，都能聞到屬於你們的熟悉香氣。',
       },
       {
-        id: '06',
+        id: 6,
         num: 6,
         roman: 'VI',
         zh: '戀人',
@@ -405,7 +405,7 @@
         ritual: '今晚取出粉紅玫瑰置於耐熱盤點燃，在搖曳的燭光下，說出一句平常害羞說出口的感謝。',
       },
       {
-        id: '07',
+        id: 7,
         num: 7,
         roman: 'VII',
         zh: '戰車',
@@ -414,7 +414,7 @@
         ritual: '早上出門前輕聞一下杯中的寶石擴香，為今天即將展開的忙碌行程注入滿滿元氣。',
       },
       {
-        id: '08',
+        id: 8,
         num: 8,
         roman: 'VIII',
         zh: '力量',
@@ -423,7 +423,7 @@
         ritual: '開啟融蠟燈融化 2 顆透粉寶石，在柔和的微光與香氣中，替對方（或自己）按按肩膀放鬆。',
       },
       {
-        id: '09',
+        id: 9,
         num: 9,
         roman: 'IX',
         zh: '隱者',
@@ -432,7 +432,7 @@
         ritual: '關掉大燈，單獨將粉紅玫瑰放上耐熱盤點燃，靜靜看著燭火 5 分鐘，清空腦中的煩惱。',
       },
       {
-        id: '10',
+        id: 10,
         num: 10,
         roman: 'X',
         zh: '命運之輪',
@@ -571,7 +571,7 @@
      * 初始化頁尾品牌連結
      */
     function initBrandLinks() {
-      linkOfficial.href = OFFICIAL_SITE_URL;
+      linkOfficial.href = WEBSITE_URL;
       linkIg.href = IG_URL;
       linkLine.href = LINE_URL;
     }
